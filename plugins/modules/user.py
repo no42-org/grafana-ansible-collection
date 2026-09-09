@@ -11,6 +11,7 @@ DOCUMENTATION = '''
 module: user
 author:
   - Mathieu Valois (@mvalois)
+  - téïcée (@teicee)
 version_added: "0.0.1"
 short_description: Manage Users in Grafana
 description:
@@ -57,12 +58,13 @@ options:
     required: false
   orgid:
     description:
-      - Org ID of the user
+      - Organization ID the user is created in.
     type: int
     required: false
   state:
     description:
       - State for the Grafana User.
+      - C(update_password) sets the password of an existing user.
     choices: [ present, absent, update_password ]
     default: present
     type: str
