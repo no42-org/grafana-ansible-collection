@@ -4,10 +4,12 @@ kind: Component
 metadata:
   name: grafana-ansible-collection
   title: grafana-ansible-collection
-  # yamllint disable rule:line-length
-  description: |
-    This collection (grafana.grafana) contains modules and roles to assist in automating the management of resources in Grafana, OpenTelemetry Collector, Loki, Mimir, Alloy, and Tempo with Ansible.
-  # yamllint enable rule:line-length
+  # Folded, not literal: this renders as one paragraph, so the wrapping here
+  # is for the file rather than for the reader.
+  description: >-
+    This collection (grafana.grafana) contains modules and roles to assist in
+    automating the management of resources in Grafana, OpenTelemetry Collector,
+    Loki, Mimir, Alloy, and Tempo with Ansible.
   tags:
     - gitops
   links:
