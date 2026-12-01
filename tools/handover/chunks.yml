@@ -892,6 +892,9 @@ chunks:
       - "50a25bb1"
       - "5868fc9e"
       - "f76a8827"
+      - "7cb1be2f"
+      - "2a75ff4a"
+      - "191fd358"
     seed_notes: |
       d22bb8a4: drop the AGENTS.md and RELEASING.md hunks, and the .github/zizmor.yml hunk, which lives in L2.
       Makefile stops on context; add only the role-versions targets.
