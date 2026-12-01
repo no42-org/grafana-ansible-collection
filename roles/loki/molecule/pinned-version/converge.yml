@@ -1,0 +1,8 @@
+---
+# Loki before 3.7.5 ships its RPM without a release number in the asset name.
+- name: Converge
+  hosts: all
+  vars:
+    loki_version: "3.7.4"
+  roles:
+    - role: grafana.grafana.loki
