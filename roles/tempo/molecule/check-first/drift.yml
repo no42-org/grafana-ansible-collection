@@ -1,0 +1,32 @@
+---
+# On a host where Tempo is installed, check mode must still report that the
+# service would be started. A plain `not ansible_check_mode` guard would hide it.
+- name: Stop Tempo
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Stop the service
+      ansible.builtin.systemd:
+        name: tempo.service
+        state: stopped
+
+- name: Dry run on an installed host
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Run the role in check mode
+      ansible.builtin.command:
+        argv:
+          - ansible-playbook
+          - --check
+          - --inventory
+          - "{{ lookup('ansible.builtin.env', 'MOLECULE_INVENTORY_FILE') }}"
+          - "{{ playbook_dir }}/converge.yml"
+      register: tempo_dry_run
+      changed_when: false
+
+    - name: Assert the dry run reports the start and does not fail
+      ansible.builtin.assert:
+        that:
+          - tempo_dry_run.stdout is search('failed=0')
+          - tempo_dry_run.stdout is not search('changed=0')
