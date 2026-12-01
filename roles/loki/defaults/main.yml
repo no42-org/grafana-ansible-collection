@@ -18,6 +18,7 @@ loki_expose_port: false
 # `-1` is the release number every 3.7.5+ asset has carried so far. If Grafana
 # ever ships a rebuild as `-2`, override loki_download_url_rpm directly; it is
 # a public variable for exactly that reason.
+# yamllint disable-line rule:line-length
 loki_download_url_rpm: "https://github.com/grafana/loki/releases/download/v{{ loki_version }}/loki-{{ loki_version }}{{ '-1' if loki_version is version('3.7.5', '>=') else '' }}.{{ __loki_arch }}.rpm"
 loki_download_url_deb: "https://github.com/grafana/loki/releases/download/v{{ loki_version }}/loki_{{ loki_version }}_{{ __loki_arch }}.deb"
 loki_working_path: "/var/lib/loki"
