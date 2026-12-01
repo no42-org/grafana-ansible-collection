@@ -82,11 +82,12 @@ fork_only:
       - "e0a0558f"
       - "81674fe9"
   - title: Absorbed upstream
-    why: "Upstream merged #439 for the same issue, and #571 for the removal of grafana_agent and promtail. Main resolved to upstream's form in b2b92c2 and in the 2026-12-01 merge."
+    why: "Upstream merged #439 for the same issue, and #571 for the removal of grafana_agent and promtail, which also leaves the promtail pin fix moot. Main resolved to upstream's form in b2b92c2 and in the 2026-12-01 merge."
     commits:
       - "f5781447"
       - "3ed95b67"
       - "e53cfffb"
+      - "a7e48eb4"
   - title: Gate units job
     why: Needs both L2 and T3, and a chunk has at most one parent.
     commits:
@@ -134,6 +135,9 @@ fork_only:
       - "16ebf498"
       - "cf1b85c7"
       - "c64bab5d"
+      - "287efc0f"
+      - "49209840"
+      - "7e987108"
 
 chunks:
   # ------------------------------------------------------------- harness
@@ -734,31 +738,6 @@ chunks:
       supersedes: []
     tests: []
 
-  - id: F10
-    slug: promtail-final-version
-    group: fixes
-    epic: "-"
-    title: Promtail pinned to its final release
-    summary: |
-      Promtail reached end of life on 2026-03-02, and Loki releases after 3.6.0 carry no promtail assets.
-      With promtail_version latest every install got a 404 on both package families.
-
-      The default is pinned to 3.6.0, which is the last version there will be, and the role warns at runtime that promtail is end of life.
-      This only matters if upstream keeps the promtail role; R1 removes it.
-    commits:
-      - "a7e48eb4"
-    seed_notes: |
-      a7e48eb4: drop the AGENTS.md and RELEASING.md hunks.
-      roles/promtail/defaults/main.yml stops on the pin lines d22bb8a4 added in P1.
-      Keep the 3.6.0 pin.
-      role-test.yml stops on context; add only the promtail matrix entries.
-    requires: [T1]
-    upstream:
-      closes: []
-      carries: []
-      supersedes: []
-    tests: []
-
   # ----------------------------------------------------------- toolchain
   - id: L1
     slug: lint-findings
@@ -843,6 +822,7 @@ chunks:
       - "57423941"
       - "c8e268cb"
       - "ae5d54b1"
+      - "b61c77d5"
     seed_notes: |
       Author these first, as new commits by Ronny.
       One is tools/lint-release.sh and the ci-lint-release Makefile target from 6a3e6848, without its release.yml checks.
@@ -914,6 +894,9 @@ chunks:
       - "50a25bb1"
       - "5868fc9e"
       - "f76a8827"
+      - "7cb1be2f"
+      - "2a75ff4a"
+      - "191fd358"
     seed_notes: |
       d22bb8a4: drop the AGENTS.md and RELEASING.md hunks, and the .github/zizmor.yml hunk, which lives in L2.
       Makefile stops on context; add only the role-versions targets.
