@@ -26,8 +26,6 @@ Every role installs a **pinned** version. None resolves `latest` at run time, so
 [![tempo](https://img.shields.io/badge/tempo-3.1.1-informational)](https://github.com/grafana/tempo/releases)
 [![alloy](https://img.shields.io/badge/alloy-1.21.2-informational)](https://github.com/grafana/alloy/releases)
 [![opentelemetry_collector](https://img.shields.io/badge/opentelemetry__collector-0.164.0-informational)](https://github.com/open-telemetry/opentelemetry-collector-releases/releases)
-[![promtail](https://img.shields.io/badge/promtail-3.6.0%20%C2%B7%20end%20of%20life-critical)](https://github.com/no42-org/grafana-ansible-collection/issues/4)
-[![grafana_agent](https://img.shields.io/badge/grafana__agent-0.44.3%20%C2%B7%20superseded-yellow)](https://github.com/grafana/agent)
 
 Upstream's newest release, for comparison. Where these differ from the pins above, an update is pending:
 
@@ -44,14 +42,7 @@ A weekly workflow compares each pin against the upstream project's latest releas
 
 That verification is the point, not a formality. A pin nobody moves is how `opentelemetry_collector` came to sit on a December 2023 release for nearly three years, and an unverified bump is how the `tempo` role came to ship a configuration Tempo rejects. Pinning without both would move the risk rather than remove it.
 
-Every role except `promtail` and `grafana_agent` is tracked, and each is compared against the source it actually installs from: the GitHub release assets for `loki`, `mimir`, `tempo`, `alloy` and `opentelemetry_collector`, and the `apt.grafana.com` and `rpm.grafana.com` package indexes for `grafana`. A version only counts when the artifact the role downloads is really there.
-
-Two roles are excluded from tracking, each for a reason that will not change on its own:
-
-| Role | Why it is not tracked |
-| --- | --- |
-| `promtail` | End of life on 2026-03-02. Nothing upstream will ever be newer. Use `alloy`. |
-| `grafana_agent` | Ships no test, so a bump could not be verified. Upstream superseded it with Alloy. |
+Every role is tracked, and each is compared against the source it actually installs from: the GitHub release assets for `loki`, `mimir`, `tempo`, `alloy` and `opentelemetry_collector`, and the `apt.grafana.com` and `rpm.grafana.com` package indexes for `grafana`. A version only counts when the artifact the role downloads is really there.
 
 Any of these can be overridden — set `<role>_version` to install a different version, including `latest` if you would rather track it yourself.
 
