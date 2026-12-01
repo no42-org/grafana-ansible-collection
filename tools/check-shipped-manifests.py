@@ -220,6 +220,11 @@ def check_no_developer_tools(root: Path) -> int:
 
     status = 0
     for name, text in sorted(manifests.items()):
+        # Molecule scenarios ship byte-identical to upstream and are never
+        # invoked here, so a manifest inside one is development scaffolding
+        # by definition. Upstream #572 added one naming molecule itself.
+        if re.search(r"(^|/)roles/[^/]+/molecule/", name):
+            continue
         for entry in parse_requirements(text):
             if entry.lower() in DEVELOPER_TOOLS:
                 fail(
