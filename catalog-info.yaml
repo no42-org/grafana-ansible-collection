@@ -9,7 +9,7 @@ metadata:
   description: >-
     This collection (grafana.grafana) contains modules and roles to assist in
     automating the management of resources in Grafana, OpenTelemetry Collector,
-    Loki, Mimir, and Alloy with Ansible.
+    Loki, Mimir, Alloy, and Tempo with Ansible.
   tags:
     - gitops
   links:

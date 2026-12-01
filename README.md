@@ -14,7 +14,7 @@
 [![GitHub Last Commit](https://img.shields.io/github/last-commit/no42-org/grafana-ansible-collection)](https://github.com/no42-org/grafana-ansible-collection/commits/main)
 [![License](https://img.shields.io/github/license/no42-org/grafana-ansible-collection)](LICENSE)
 
-This collection (`grafana.grafana`) contains modules and roles to assist in automating the management of resources in **Grafana**, **OpenTelemetry Collector**, **Loki**, **Mimir**, and **Alloy** with Ansible.
+This collection (`grafana.grafana`) contains modules and roles to assist in automating the management of resources in **Grafana**, **OpenTelemetry Collector**, **Loki**, **Mimir**, **Alloy**, and **Tempo** with Ansible.
 
 -   [Ansible collection Documentation](https://docs.ansible.com/ansible/latest/collections/grafana/grafana/)
 -   [Grafana](https://grafana.com)
@@ -35,10 +35,10 @@ Every role installs a **pinned** version. None resolves `latest` at run time, so
 
 [![grafana](https://img.shields.io/badge/grafana-13.3.1-informational)](https://github.com/grafana/grafana/releases)
 [![loki](https://img.shields.io/badge/loki-3.7.11-informational)](https://github.com/grafana/loki/releases)
-[![mimir](https://img.shields.io/badge/mimir-3.2.6-informational)](https://github.com/grafana/mimir/releases)
+[![mimir](https://img.shields.io/badge/mimir-3.2.7-informational)](https://github.com/grafana/mimir/releases)
 [![tempo](https://img.shields.io/badge/tempo-3.1.1-informational)](https://github.com/grafana/tempo/releases)
 [![alloy](https://img.shields.io/badge/alloy-1.22.0-informational)](https://github.com/grafana/alloy/releases)
-[![opentelemetry_collector](https://img.shields.io/badge/opentelemetry__collector-0.165.0-informational)](https://github.com/open-telemetry/opentelemetry-collector-releases/releases)
+[![opentelemetry_collector](https://img.shields.io/badge/opentelemetry__collector-0.166.0-informational)](https://github.com/open-telemetry/opentelemetry-collector-releases/releases)
 
 ### How the pins stay current
 
@@ -77,13 +77,14 @@ collections:
 
 ## Roles included in the collection
 
-This collection includes the following roles to help set up and manage Grafana, Alloy, OpenTelemetry Collector, Loki and Mimir:
+This collection includes the following roles to help set up and manage Grafana, Alloy, OpenTelemetry Collector, Loki, Mimir and Tempo:
 
 - **Grafana**: Installs and configures Grafana on your target hosts.
 - **Alloy**: The replacement for Grafana Agent and Promtail. Alloy can be used to collect traces, metrics, and logs.
 - **OpenTelemetry Collector**: Sets up and configures the OpenTelemetry Collector, enabling advanced observability features through data collection and transmission.
 - **Loki**: Deploy and manage Loki, the log aggregation system.
 - **Mimir**: Deploy and manage Mimir, the scalable long-term storage for Prometheus.
+- **Tempo**: Deploy and manage Tempo, the distributed tracing backend.
 
 ## Using this collection
 
