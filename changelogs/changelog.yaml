@@ -587,3 +587,17 @@ releases:
         - 'A playbook that used alert_contact_point with state=absent as a check that a contact point was already removed now passes where it failed.'
         - 'A socket in /run/grafana is now in a 0750 directory owned by systemd, out of reach of a reverse proxy running as another user. Put the socket in a directory of your own for that case.'
     release_date: '2026-11-04'
+  7.6.0:
+    changes:
+      release_summary: 'The cloud_stack module returns the stack''s connection details, under the attribute names of the Grafana Cloud Terraform provider. The grafana role no longer fails while Grafana installs plugins in the background, and the opentelemetry_collector role retries its binary download. alert_notification_policy defaults rootPolicyReceiver to empty, which is what a new Grafana 13 uses as its root receiver. Pins move to grafana 13.3.2, alloy 1.22.0, loki 3.7.11, mimir 3.2.7 and opentelemetry_collector 0.166.0. Version numbers are this fork''s own and do not correspond to any grafana.grafana release; the upstream commit this release is built from is recorded in its GitHub release notes.'
+      bugfixes:
+        - 'The grafana role chowns only the plugin directories not owned by grafana. It ran a recursive chown over the whole plugins directory while the running server installed plugins through hidden staging directories, so a file moving under the walk failed the task with FileNotFoundError. Plugins an earlier role version installed as root are still repaired.'
+        - 'The opentelemetry_collector role retries the binary download up to five times, two seconds apart. A single dropped connection failed the converge.'
+        - 'The alert_notification_policy module defaults rootPolicyReceiver to empty instead of grafana-default-email. A new Grafana 13 has no grafana-default-email contact point, and its root policy points at empty.'
+      minor_changes:
+        - 'The cloud_stack module returns the stack''s connection details for state=present: otlp_url, influx_url, oncall_api_url, and the AWS PrivateLink service name, private DNS, regions and availability zones for each service, named as the Grafana Cloud Terraform provider names them. The connections of a new stack are retried while the API answers 404, up to 24 attempts 5 seconds apart, and a refused lookup fails with its status.'
+        - 'Role pins move to grafana 13.3.2, alloy 1.22.0, loki 3.7.11, mimir 3.2.7 and opentelemetry_collector 0.166.0, each verified by that role''s tests before merging.'
+      known_issues:
+        - 'A playbook that leaves rootPolicyReceiver unset in alert_notification_policy now sets the root policy to the empty contact point. On a Grafana whose default contact point is grafana-default-email, set rootPolicyReceiver explicitly to keep it.'
+        - 'cloud_stack with state=present now also reads the stack''s connections, and fails with the status if that read is refused, where it previously succeeded.'
+    release_date: '2026-12-04'
