@@ -37,6 +37,7 @@ fork_only:
       - "59d193a0"
       - "dc863e1f"
       - "ddd4857e"
+      - "6b2fe070"
   - title: Carried-contribution report and upstream tracker
     why: Tools that let this fork follow upstream from the outside. Upstream has no use for a board about itself.
     commits:
@@ -138,6 +139,7 @@ fork_only:
       - "287efc0f"
       - "49209840"
       - "7e987108"
+      - "08737215"
 
 chunks:
   # ------------------------------------------------------------- harness
@@ -897,6 +899,7 @@ chunks:
       - "7cb1be2f"
       - "2a75ff4a"
       - "191fd358"
+      - "a4de67e4"
     seed_notes: |
       d22bb8a4: drop the AGENTS.md and RELEASING.md hunks, and the .github/zizmor.yml hunk, which lives in L2.
       Makefile stops on context; add only the role-versions targets.
