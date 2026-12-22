@@ -4,6 +4,23 @@ Indigo423.Grafana Release Notes
 
 .. contents:: Topics
 
+v7.6.1
+======
+
+Release Summary
+---------------
+
+A pin-only release. Pins move to grafana 13.4.0, alloy 1.23.0, tempo 3.1.2 and
+opentelemetry_collector 0.167.0. No role task or module changes. Version numbers are this fork's own
+and do not correspond to any grafana.grafana release; the upstream commit this release is built from
+is recorded in its GitHub release notes.
+
+Minor Changes
+-------------
+
+- Role pins move to grafana 13.4.0, alloy 1.23.0, tempo 3.1.2 and opentelemetry_collector 0.167.0,
+  each verified by that role's tests before merging.
+
 v7.6.0
 ======
 
