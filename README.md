@@ -38,7 +38,7 @@ Every role installs a **pinned** version. None resolves `latest` at run time, so
 [![mimir](https://img.shields.io/badge/mimir-3.2.7-informational)](https://github.com/grafana/mimir/releases)
 [![tempo](https://img.shields.io/badge/tempo-3.1.2-informational)](https://github.com/grafana/tempo/releases)
 [![alloy](https://img.shields.io/badge/alloy-1.23.0-informational)](https://github.com/grafana/alloy/releases)
-[![opentelemetry_collector](https://img.shields.io/badge/opentelemetry__collector-0.166.0-informational)](https://github.com/open-telemetry/opentelemetry-collector-releases/releases)
+[![opentelemetry_collector](https://img.shields.io/badge/opentelemetry__collector-0.167.0-informational)](https://github.com/open-telemetry/opentelemetry-collector-releases/releases)
 
 ### How the pins stay current
 
