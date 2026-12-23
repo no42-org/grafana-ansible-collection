@@ -725,7 +725,8 @@ def present_cloud_stack(module):
                 return False, True, result.json()
             else:
                 return True, False, "Stack is not found under your org"
-        elif message(result) == "Hosted instance limit reached":
+        else:
+            # The outer condition admits only "Hosted instance limit reached" here.
             return (
                 True,
                 False,

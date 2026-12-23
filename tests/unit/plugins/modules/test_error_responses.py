@@ -409,3 +409,9 @@ def test_cloud_stack_connections_never_ready_fail_after_the_last_attempt(monkeyp
     result = run_failing(monkeypatch, capsys, 'cloud_stack', STACK_ARGS, responses)
     assert result['msg'] == {'status': 404, 'response': 'not found'}
     assert sleeps == [5] * 23
+
+
+def test_cloud_stack_at_the_instance_limit_fails_with_the_limit_message(monkeypatch, capsys):
+    result = run_failing(monkeypatch, capsys, 'cloud_stack', STACK_ARGS,
+                         {'post': [Response(403, {'message': 'Hosted instance limit reached'})]})
+    assert result['msg'] == 'You have reached Maximum number of Cloud Stacks in your Org.'
