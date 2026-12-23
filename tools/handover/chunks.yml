@@ -38,6 +38,7 @@ fork_only:
       - "dc863e1f"
       - "ddd4857e"
       - "6b2fe070"
+      - "697929ee"
   - title: Carried-contribution report and upstream tracker
     why: Tools that let this fork follow upstream from the outside. Upstream has no use for a board about itself.
     commits:
@@ -82,6 +83,7 @@ fork_only:
       - "2de75b1e"
       - "e0a0558f"
       - "81674fe9"
+      - "122e2129"
   - title: Absorbed upstream
     why: "Upstream merged #439 for the same issue, and #571 for the removal of grafana_agent and promtail, which also leaves the promtail pin fix moot. Main resolved to upstream's form in b2b92c2 and in the 2026-12-01 merge."
     commits:
@@ -140,6 +142,7 @@ fork_only:
       - "49209840"
       - "7e987108"
       - "08737215"
+      - "54f87d51"
 
 chunks:
   # ------------------------------------------------------------- harness
@@ -900,6 +903,11 @@ chunks:
       - "2a75ff4a"
       - "191fd358"
       - "a4de67e4"
+      - "1beb4ab0"
+      - "6cb97323"
+      - "6f3fb005"
+      - "619f6dcd"
+      - "8918280e"
     seed_notes: |
       d22bb8a4: drop the AGENTS.md and RELEASING.md hunks, and the .github/zizmor.yml hunk, which lives in L2.
       Makefile stops on context; add only the role-versions targets.
