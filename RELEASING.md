@@ -507,7 +507,7 @@ Direct pushes to `main` still work, because of the bypass. That is the case the 
 Every role installs a pinned version. None resolves `latest` at runtime.
 
 ```text
-  grafana                  13.4.0     package version, not a release tag
+  grafana                  13.4.1     package version, not a release tag
   loki                     3.7.11
   mimir                    3.2.7      upstream tags these mimir-3.2.7
   tempo                    3.1.2
