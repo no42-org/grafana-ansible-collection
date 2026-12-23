@@ -648,17 +648,24 @@ def flatten_connections(connections):
 
 def get_stack_connections(module, stack_id):
     api_url = f"{STACKS_API_BASE}/{stack_id}/connections"
-    for attempt in range(1, CONNECTIONS_MAX_ATTEMPTS + 1):
-        result = requests.get(
+
+    def fetch():
+        return requests.get(
             api_url,
             headers=get_headers(module),
             timeout=CONNECTIONS_REQUEST_TIMEOUT,
         )
-        if result.status_code == 200:
-            return False, flatten_connections(result.json())
-        if result.status_code != 404 or attempt == CONNECTIONS_MAX_ATTEMPTS:
-            return True, failure(result)
+
+    # A new stack answers 404 until its connections exist.
+    result = fetch()
+    for _retry in range(CONNECTIONS_MAX_ATTEMPTS - 1):
+        if result.status_code != 404:
+            break
         time.sleep(CONNECTIONS_RETRY_INTERVAL)
+        result = fetch()
+    if result.status_code == 200:
+        return False, flatten_connections(result.json())
+    return True, failure(result)
 
 
 def present_cloud_stack(module):
@@ -718,7 +725,8 @@ def present_cloud_stack(module):
                 return False, True, result.json()
             else:
                 return True, False, "Stack is not found under your org"
-        elif message(result) == "Hosted instance limit reached":
+        else:
+            # The outer condition admits only "Hosted instance limit reached" here.
             return (
                 True,
                 False,

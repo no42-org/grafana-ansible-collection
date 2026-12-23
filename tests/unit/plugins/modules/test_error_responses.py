@@ -350,3 +350,68 @@ def test_absent_resource_that_exists_is_removed(monkeypatch, capsys, name, args,
     code, result = run(monkeypatch, capsys, name.split('-')[0], args, responses)
     assert code == 0
     assert result['changed'] is True
+
+
+STACK_ARGS = dict(name='s', stack_slug='s', cloud_api_key='key', org_slug='org')
+STACK = {
+    'id': 1, 'amInstanceName': 'am', 'url': 'https://s.grafana.net', 'clusterName': 'c',
+    'orgId': 2, 'hlInstanceUrl': 'hl', 'hmInstancePromUrl': 'hm', 'htInstanceUrl': 'ht',
+    'amInstanceUrl': 'amu', 'deleteProtection': True,
+}
+# A created stack: the POST, then the gcom detail lookup. Connection lookups follow.
+CREATED = {'post': [Response(200, STACK)], 'get': [Response(200, STACK)]}
+NOT_READY = Response(404, {'message': 'not found'})
+
+
+def stack_with_connections(monkeypatch, lookups):
+    """Responses for a created stack whose connection lookups answer in order, and the sleeps taken."""
+    sleeps = []
+    monkeypatch.setattr('time.sleep', sleeps.append)
+    return {'post': list(CREATED['post']), 'get': CREATED['get'] + lookups}, sleeps
+
+
+def test_cloud_stack_connections_on_the_first_try_are_returned(monkeypatch, capsys):
+    responses, sleeps = stack_with_connections(
+        monkeypatch, [Response(200, {'otlp': {'url': 'https://otlp.test'}})])
+    code, result = run(monkeypatch, capsys, 'cloud_stack', STACK_ARGS, responses)
+    assert code == 0
+    assert result['otlp_url'] == 'https://otlp.test'
+    assert sleeps == []
+
+
+def test_cloud_stack_connections_not_ready_are_retried(monkeypatch, capsys):
+    responses, sleeps = stack_with_connections(
+        monkeypatch, [NOT_READY, Response(200, {'otlp': {'url': 'https://otlp.test'}})])
+    code, result = run(monkeypatch, capsys, 'cloud_stack', STACK_ARGS, responses)
+    assert code == 0
+    assert result['otlp_url'] == 'https://otlp.test'
+    assert sleeps == [5]
+
+
+def test_cloud_stack_refused_connections_fail_without_a_retry(monkeypatch, capsys):
+    # The queue holds one lookup: a second request would fail as unexpected.
+    responses, sleeps = stack_with_connections(monkeypatch, [Response(500, REFUSAL_BODY)])
+    result = run_failing(monkeypatch, capsys, 'cloud_stack', STACK_ARGS, responses)
+    assert result['msg'] == {'status': 500, 'response': REFUSAL_BODY}
+    assert sleeps == []
+
+
+def test_cloud_stack_connections_refused_on_a_retry_fail_with_that_status(monkeypatch, capsys):
+    responses, sleeps = stack_with_connections(monkeypatch, [NOT_READY, Response(500, REFUSAL_BODY)])
+    result = run_failing(monkeypatch, capsys, 'cloud_stack', STACK_ARGS, responses)
+    assert result['msg'] == {'status': 500, 'response': REFUSAL_BODY}
+    assert sleeps == [5]
+
+
+def test_cloud_stack_connections_never_ready_fail_after_the_last_attempt(monkeypatch, capsys):
+    # Exactly 24 lookups are queued: a 25th would fail as unexpected.
+    responses, sleeps = stack_with_connections(monkeypatch, [NOT_READY] * 24)
+    result = run_failing(monkeypatch, capsys, 'cloud_stack', STACK_ARGS, responses)
+    assert result['msg'] == {'status': 404, 'response': 'not found'}
+    assert sleeps == [5] * 23
+
+
+def test_cloud_stack_at_the_instance_limit_fails_with_the_limit_message(monkeypatch, capsys):
+    result = run_failing(monkeypatch, capsys, 'cloud_stack', STACK_ARGS,
+                         {'post': [Response(403, {'message': 'Hosted instance limit reached'})]})
+    assert result['msg'] == 'You have reached Maximum number of Cloud Stacks in your Org.'
