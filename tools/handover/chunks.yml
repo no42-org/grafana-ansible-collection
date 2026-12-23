@@ -84,6 +84,7 @@ fork_only:
       - "e0a0558f"
       - "81674fe9"
       - "122e2129"
+      - "2ad4d1fc"
   - title: Absorbed upstream
     why: "Upstream merged #439 for the same issue, and #571 for the removal of grafana_agent and promtail, which also leaves the promtail pin fix moot. Main resolved to upstream's form in b2b92c2 and in the 2026-12-01 merge."
     commits:
@@ -143,6 +144,7 @@ fork_only:
       - "7e987108"
       - "08737215"
       - "54f87d51"
+      - "3a6ec15b"
 
 chunks:
   # ------------------------------------------------------------- harness
